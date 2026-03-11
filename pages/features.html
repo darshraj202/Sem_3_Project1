@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - SmartCityGuide</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html"><i class="fas fa-map-marked-alt"></i> SmartCityGuide</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="cities.html"><i class="fas fa-city"></i> Cities</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="itinerary.html"><i class="fas fa-route"></i>
+                            Itinerary</a></li>
+                    <li class="nav-item"><a class="nav-link" href="budget.html"><i class="fas fa-wallet"></i>
+                            Budget</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="features.html"><i class="fas fa-star"></i>
+                            Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope"></i>
+                            Contact</a></li>
+                    <li class="nav-item" id="nav-admin" style="display: none;"><a class="nav-link" href="admin/admin.html"><i class="fas fa-user-shield"></i> Admin</a></li><li class="nav-item" id="nav-profile" style="display: none;"><a class="nav-link"
+                            href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li class="nav-item" id="nav-login"><a class="nav-link" href="auth/login.html"><i
+                                class="fas fa-sign-in-alt"></i> Login</a></li>
+                    <li class="nav-item" id="nav-logout" style="display: none;"><a class="nav-link" href="#"
+                            id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 text-white mb-3">Powerful Features for Smart Travel</h1>
+            <p class="lead text-white">Experience the future of travel planning</p>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-brain fa-4x text-primary mb-3"></i>
+                        <h4>AI-Powered Routes</h4>
+                        <p>Our TSP algorithm optimizes your itinerary using the Nearest Neighbor approach combined with
+                            Haversine distance calculations for accurate routing.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-search fa-4x text-success mb-3"></i>
+                        <h4>Binary Search</h4>
+                        <p>Lightning-fast city lookups with O(log n) complexity using binary search on our sorted
+                            dataset of 50+ Indian cities.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-database fa-4x text-warning mb-3"></i>
+                        <h4>Custom Data Structures</h4>
+                        <p>Built with HashMap, Stack, Queue, LinkedList, PriorityQueue, and Graph for optimal
+                            performance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-map fa-4x text-danger mb-3"></i>
+                        <h4>Interactive Maps</h4>
+                        <p>Visualize your routes with Leaflet.js integration, showing optimized paths between
+                            attractions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-save fa-4x text-info mb-3"></i>
+                        <h4>No Backend Required</h4>
+                        <p>Complete client-side application using localStorage for data persistence. No server needed!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-mobile-alt fa-4x text-secondary mb-3"></i>
+                        <h4>Fully Responsive</h4>
+                        <p>Beautiful UI that works seamlessly on desktop, tablet, and mobile devices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <h2 class="mb-4">Ready to Start Your Journey?</h2>
+            <a href="cities.html" class="btn btn-primary btn-lg me-2"><i class="fas fa-city"></i> Explore Cities</a>
+            <a href="itinerary.html" class="btn btn-success btn-lg"><i class="fas fa-route"></i> Plan Itinerary</a>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 SmartCityGuide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/ui/script.js"></script>
+</body>
+
+</html>

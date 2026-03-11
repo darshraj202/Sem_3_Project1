@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinerary Planner - SmartCityGuide</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-map-marked-alt"></i> SmartCityGuide
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cities.html"><i class="fas fa-city"></i> Cities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="budget.html"><i class="fas fa-wallet"></i> Budget</a></li><li class="nav-item">
+                        <a class="nav-link" href="features.html"><i class="fas fa-star"></i> Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+                    </li>
+                    <li class="nav-item" id="nav-admin" style="display: none;"><a class="nav-link" href="admin/admin.html"><i class="fas fa-user-shield"></i> Admin</a></li><li class="nav-item" id="nav-profile" style="display: none;">
+                        <a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    </li>
+                    <li class="nav-item" id="nav-login">
+                        <a class="nav-link" href="auth/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </li>
+                    <li class="nav-item" id="nav-logout" style="display: none;">
+                        <a class="nav-link" href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-4">
+        <div class="container">
+            <h1><i class="fas fa-route"></i> Smart Itinerary Planner</h1>
+            <p class="mb-0">AI-optimized routes using TSP algorithm</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="row">
+            <!-- Form Section -->
+            <div class="col-lg-4 mb-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Plan Your Trip</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="itinerary-form">
+                            <div class="mb-3">
+                                <label class="form-label">Select City</label>
+                                <select class="form-select" id="city-select" required>
+                                    <option value="">Choose a city...</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Duration (days)</label>
+                                <input type="number" class="form-control" id="duration-input" min="1" max="7" value="3"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Trip Style</label>
+                                <select class="form-select" id="trip-style" required>
+                                    <option value="relaxed">Relaxed (2 places/day)</option>
+                                    <option value="moderate" selected>Moderate (3 places/day)</option>
+                                    <option value="adventure">Adventure (4 places/day)</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Itinerary Name</label>
+                                <input type="text" class="form-control" id="itinerary-name" placeholder="My Trip"
+                                    required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-magic"></i> Generate Itinerary
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Stats Card -->
+                <div class="card mt-3" id="stats-card" style="display: none;">
+                    <div class="card-header bg-success text-white">
+                        <h6 class="mb-0">Trip Statistics</h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2"><strong>Total Distance:</strong> <span id="total-distance">0</span> km</p>
+                        <p class="mb-2"><strong>Total Attractions:</strong> <span id="total-attractions">0</span></p>
+                        <p class="mb-0"><strong>Estimated Duration:</strong> <span id="estimated-duration">0</span>
+                            hours</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map and Timeline Section -->
+            <div class="col-lg-8">
+                <!-- Map Container -->
+                <div class="card mb-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0"><i class="fas fa-map"></i> Route Map</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="itinerary-map" style="height: 400px;"></div>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div id="itinerary-timeline">
+                    <div class="text-center text-muted py-5">
+                        <i class="fas fa-route fa-3x mb-3"></i>
+                        <p>Generate an itinerary to see the optimized route</p>
+                    </div>
+                </div>
+
+                <!-- Print Button -->
+                <div class="text-end mt-3" id="print-section" style="display: none;">
+                    <button class="btn btn-outline-primary" id="print-btn">
+                        <i class="fas fa-print"></i> Print Itinerary
+                    </button>
+                    <button class="btn btn-success" id="save-btn">
+                        <i class="fas fa-save"></i> Save Itinerary
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2026 SmartCityGuide. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="../js/ui/itineraryUI.js"></script>
+</body>
+
+</html>
+

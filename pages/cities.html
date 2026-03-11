@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Cities - SmartCityGuide</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-map-marked-alt"></i> SmartCityGuide
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cities.html"><i class="fas fa-city"></i> Cities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="budget.html"><i class="fas fa-wallet"></i> Budget</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html"><i class="fas fa-star"></i> Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+                    </li>
+                    <li class="nav-item" id="nav-admin" style="display: none;"><a class="nav-link" href="admin/admin.html"><i class="fas fa-user-shield"></i> Admin</a></li><li class="nav-item" id="nav-profile" style="display: none;">
+                        <a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    </li>
+                    <li class="nav-item" id="nav-login">
+                        <a class="nav-link" href="auth/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </li>
+                    <li class="nav-item" id="nav-logout" style="display: none;">
+                        <a class="nav-link" href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-4">
+        <div class="container">
+            <h1><i class="fas fa-city"></i> Explore Cities</h1>
+            <p class="mb-0">Discover amazing destinations across India</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-4">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar Filters -->
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-filter"></i> Filters</h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- Search -->
+                            <div class="mb-3">
+                                <label class="form-label">Search</label>
+                                <input type="text" class="form-control" id="search-input" placeholder="City name...">
+                            </div>
+
+                            <!-- Region -->
+                            <div class="mb-3">
+                                <label class="form-label">Region</label>
+                                <select class="form-select" id="region-filter">
+                                    <option value="">All Regions</option>
+                                    <option value="North">North India</option>
+                                    <option value="South">South India</option>
+                                    <option value="East">East India</option>
+                                    <option value="West">West India</option>
+                                    <option value="Central">Central India</option>
+                                </select>
+                            </div>
+
+                            <!-- Budget Range -->
+                            <div class="mb-3">
+                                <label class="form-label">Budget (per day)</label>
+                                <input type="range" class="form-range" id="budget-range" min="500" max="10000"
+                                    step="500" value="10000">
+                                <div class="d-flex justify-content-between small">
+                                    <span>₹500</span>
+                                    <span id="budget-value">₹10000</span>
+                                </div>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <div class="form-check">
+                                    <input class="form-check-input category-filter" type="checkbox" value="Beach"
+                                        id="cat-beach">
+                                    <label class="form-check-label" for="cat-beach">Beach</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-filter" type="checkbox" value="Heritage"
+                                        id="cat-heritage">
+                                    <label class="form-check-label" for="cat-heritage">Heritage</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-filter" type="checkbox" value="Hill Station"
+                                        id="cat-hill">
+                                    <label class="form-check-label" for="cat-hill">Hill Station</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-filter" type="checkbox" value="Adventure"
+                                        id="cat-adventure">
+                                    <label class="form-check-label" for="cat-adventure">Adventure</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-filter" type="checkbox" value="Religious"
+                                        id="cat-religious">
+                                    <label class="form-check-label" for="cat-religious">Religious</label>
+                                </div>
+                            </div>
+
+                            <!-- Reset Button -->
+                            <button class="btn btn-secondary w-100" id="reset-filters">
+                                <i class="fas fa-redo"></i> Reset Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cities Grid -->
+                <div class="col-lg-9 col-md-8">
+                    <!-- Results Info -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <span id="results-count">0</span> cities found
+                        </div>
+                        <div>
+                            <select class="form-select form-select-sm" id="sort-select" style="width: auto;">
+                                <option value="name">Sort by Name</option>
+                                <option value="budget-low">Budget: Low to High</option>
+                                <option value="budget-high">Budget: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Cities Grid -->
+                    <div class="row g-4" id="cities-grid">
+                        <!-- Cities will be loaded here -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav class="mt-4" id="pagination-container">
+                        <!-- Pagination will be loaded here -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2026 SmartCityGuide. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/ui/citiesUI.js"></script>
+</body>
+
+</html>

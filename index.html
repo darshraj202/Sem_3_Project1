@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartCityGuide - Discover India's best destinations with AI-optimized itineraries">
+  <title>SmartCityGuide - Discover India's Hidden Gems</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-map-marked-alt"></i> SmartCityGuide
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="fas fa-home"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/cities.html"><i class="fas fa-city"></i> Cities</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/budget.html"><i class="fas fa-wallet"></i> Budget</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/features.html"><i class="fas fa-star"></i> Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/contact.html"><i class="fas fa-envelope"></i> Contact</a>
+          </li>
+          <li class="nav-item" id="nav-admin" style="display: none;">
+            <a class="nav-link" href="pages/admin/admin.html"><i class="fas fa-user-shield"></i> Admin</a>
+          </li>
+          <li class="nav-item" id="nav-profile" style="display: none;">
+            <a class="nav-link" href="pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+          </li>
+          <li class="nav-item" id="nav-login">
+            <a class="nav-link" href="pages/auth/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </li>
+          <li class="nav-item" id="nav-logout" style="display: none;">
+            <a class="nav-link" href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container text-center">
+      <h1 class="display-3 mb-3 text-white">Discover India's Hidden Gems</h1>
+      <p class="lead mb-4 text-white">Plan your perfect journey with AI-optimized itineraries</p>
+
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+          <div class="input-group input-group-lg">
+            <input type="text" class="form-control" id="hero-search" placeholder="Search cities...">
+            <button class="btn btn-light" id="hero-search-btn">
+              <i class="fas fa-search"></i> Search
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center mb-3">
+        <div class="col-md-10">
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <button class="btn btn-outline-light tag-btn" data-category="Beach">
+              <i class="fas fa-umbrella-beach"></i> Beach
+            </button>
+            <button class="btn btn-outline-light tag-btn" data-category="Heritage">
+              <i class="fas fa-landmark"></i> Heritage
+            </button>
+            <button class="btn btn-outline-light tag-btn" data-category="Hill Station">
+              <i class="fas fa-mountain"></i> Hill Station
+            </button>
+            <button class="btn btn-outline-light tag-btn" data-category="Adventure">
+              <i class="fas fa-hiking"></i> Adventure
+            </button>
+            <button class="btn btn-outline-light tag-btn" data-category="Religious">
+              <i class="fas fa-place-of-worship"></i> Religious
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-md-4">
+          <a href="pages/cities.html" class="btn btn-light btn-lg w-100">
+            <i class="fas fa-compass"></i> Explore All Cities
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="card text-center stat-card">
+            <div class="card-body">
+              <i class="fas fa-city fa-3x text-primary mb-3"></i>
+              <h3 class="stat-number" data-target="50">0</h3>
+              <p class="text-muted">Cities</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card text-center stat-card">
+            <div class="card-body">
+              <i class="fas fa-map-marked-alt fa-3x text-success mb-3"></i>
+              <h3 class="stat-number" data-target="200">0</h3>
+              <p class="text-muted">Attractions</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card text-center stat-card">
+            <div class="card-body">
+              <i class="fas fa-users fa-3x text-warning mb-3"></i>
+              <h3 class="stat-number" data-target="10000">0</h3>
+              <p class="text-muted">Happy Travelers</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card text-center stat-card">
+            <div class="card-body">
+              <i class="fas fa-star fa-3x text-danger mb-3"></i>
+              <h3 class="stat-number" data-target="4.8">0</h3>
+              <p class="text-muted">Avg Rating</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Cities -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Featured Destinations</h2>
+      <div class="row g-4" id="featured-cities">
+        <!-- Cities will be loaded here -->
+      </div>
+      <div class="text-center mt-4">
+        <a href="pages/cities.html" class="btn btn-primary btn-lg">View All Cities</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5">Why Choose SmartCityGuide?</h2>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="card text-center feature-card h-100">
+            <div class="card-body">
+              <i class="fas fa-route fa-3x text-primary mb-3"></i>
+              <h5>Smart Routes</h5>
+              <p class="text-muted">AI-optimized itineraries using TSP algorithm</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card text-center feature-card h-100">
+            <div class="card-body">
+              <i class="fas fa-wallet fa-3x text-success mb-3"></i>
+              <h5>Budget Tracker</h5>
+              <p class="text-muted">Plan trips within your budget</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card text-center feature-card h-100">
+            <div class="card-body">
+              <i class="fas fa-user-tie fa-3x text-warning mb-3"></i>
+              <h5>Local Guides</h5>
+              <p class="text-muted">Expert recommendations for every city</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card text-center feature-card h-100">
+            <div class="card-body">
+              <i class="fas fa-headset fa-3x text-danger mb-3"></i>
+              <h5>24/7 Support</h5>
+              <p class="text-muted">Always here to help you</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5><i class="fas fa-map-marked-alt"></i> SmartCityGuide</h5>
+          <p class="small">Your intelligent travel companion for exploring India</p>
+        </div>
+        <div class="col-md-4">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white-50">Home</a></li>
+            <li><a href="pages/cities.html" class="text-white-50">Cities</a></li>
+            <li><a href="pages/features.html" class="text-white-50">Features</a></li>
+            <li><a href="pages/contact.html" class="text-white-50">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6>Connect With Us</h6>
+          <div class="social-icons">
+            <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-2x"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="bg-white">
+      <div class="text-center small">
+        <p>&copy; 2026 SmartCityGuide. Built with ❤️ using Advanced Algorithms</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/ui/home.js"></script>
+</body>
+
+</html>
